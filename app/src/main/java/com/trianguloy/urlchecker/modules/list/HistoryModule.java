@@ -93,6 +93,13 @@ class HistoryDialog extends AModuleDialog {
             removeDuplicates(true);// partial cleanup
             setIndex(history.size() - 1);
         });
+
+        // description
+        AndroidUtils.longTapForDescription(first);
+        AndroidUtils.longTapForDescription(back);
+        AndroidUtils.longTapForDescription(list);
+        AndroidUtils.longTapForDescription(forward);
+        AndroidUtils.longTapForDescription(last);
     }
 
     @Override
@@ -118,7 +125,7 @@ class HistoryDialog extends AModuleDialog {
     private void updateUI() {
         AndroidUtils.setEnabled(first, index > 0); // at least something to go back
         AndroidUtils.setEnabled(back, index > 0); // at least something to go back
-        list.setEnabled(!history.isEmpty()); // at least something
+        AndroidUtils.setEnabled(list, history.size() > 1); // more than one entry to choose
         AndroidUtils.setEnabled(forward, index < history.size() - 1); // at least something to go forward
         AndroidUtils.setEnabled(last, index < history.size() - 1); // at least something to go forward
 
